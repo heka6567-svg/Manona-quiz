@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفاجأة لـ منونة ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff6f8;
+      --bg-2: #fde8ee;
+      --card: rgba(255, 255, 255, 0.94);
+      --ink: #361924;
+      --muted: #7a4d5d;
+      --rose: #e11d48;
+      --rose-dark: #be123c;
+      --rose-soft: #ffe4ec;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --error-bg: #ffe4e6;
+      --shadow: 0 20px 50px rgba(190, 18, 60, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #ffe0e9 0%, var(--bg-1) 45%, var(--bg-2) 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(225, 29, 72, 0.16);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(-110dvh) translateX(24px) rotate(22deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 22px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .shake {
+      animation: shakeCard 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shakeCard {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    h1 span { color: var(--rose); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      z-index: 5;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), #fb7185);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.28);
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--ink), #581c33);
+      color: #fff;
+      margin-top: 14px;
+      box-shadow: 0 10px 22px rgba(54, 25, 36, 0.22);
+    }
+
+    .progress-wrap { margin-bottom: 18px; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #fb7185, var(--rose));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .answer-input {
+      width: 100%;
+      border: 2px solid #f3c6d3;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .answer-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.65;
+      display: none;
+    }
+
+    .feedback.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--rose-dark);
+      border: 1px solid #fecdd3;
+    }
+
+    .reveal-box {
+      margin-top: 16px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff9fb 0%, #fff0f5 100%);
+      border: 1px solid #fbcfe8;
+      display: none;
+    }
+
+    .reveal-box.show { display: block; }
+
+    .correct-tag {
+      display: inline-block;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .love-msg {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .audio-card {
+      background: #fff;
+      border: 1px solid #f5d0fe;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(190, 18, 60, 0.06);
+    }
+
+    .audio-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .final-crown {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <main class="app">
+    <section class="card" id="welcomeScreen">
+      <div class="badge">✨ تحدي ومفاجأة مخصوصة</div>
+      <h1>أهلاً بيكي يا <span>منونة</span> ❤️</h1>
+      <p class="subtitle">
+        عملتلك لعبة صغيرة فيها 5 أسئلة من ذكرياتنا وهزارنا.. مش هتعدي من سؤال للتاني غير لما تجاوبية صح، وكل إجابة صح هتفتحلك كلام من قلبي وريكورد بصوتي 🎙️💌
+      </p>
+      <button type="button" class="btn btn-primary" id="startBtn" onclick="startQuizGame()">يلا نبدأ يا قمر 💖</button>
+    </section>
+
+    <section class="card" id="quizScreen" style="display: none;">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="qCounter">السؤال 1 من 5</span>
+          <span id="qPercent">20%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <h2 class="question-title" id="questionText"></h2>
+
+      <input
+        type="text"
+        class="answer-input"
+        id="answerInput"
+        placeholder="اكتبي إجابتك هنا..."
+        autocomplete="off"
+      />
+
+      <button type="button" class="btn btn-primary" id="checkBtn" onclick="handleCheckAnswer()">جاوبي وشوفي 💌</button>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="reveal-box" id="revealBox">
+        <span class="correct-tag">إجابة مظبوطة يا شاطرة 😍</span>
+        <p class="love-msg" id="loveMessage"></p>
+
+        <div class="audio-card">
+          <div class="audio-label">
+            <span>🎧 اسمعي ريكورد بصوتي ليكي:</span>
+          </div>
+          <audio id="questionAudio" controls preload="auto"></audio>
+        </div>
+
+        <button type="button" class="btn btn-next" id="nextBtn" onclick="handleNext()">السؤال اللي بعده ←</button>
+      </div>
+    </section>
+
+    <section class="card" id="finalScreen" style="display: none;">
+      <div class="final-crown">👑❤️</div>
+      <h1 style="text-align:center;">كسبتي قلبي من تاني يا <span>منونة</span></h1>
+      <div class="reveal-box show" style="margin-top:14px;">
+        <p class="love-msg" id="finalMessage"></p>
+        <div class="audio-card">
+          <div class="audio-label">
+            <span>🎧 الريكورد الأخير من قلبي:</span>
+          </div>
+          <audio id="finalAudio" controls preload="auto" src="voice6.wav"></audio>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="margin-top:16px;" id="restartBtn" onclick="restartQuizGame()">إلعبها تاني من الأول 🔄</button>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        question: "فاكره يوم خطوبتنا كان كام؟",
+        acceptedAnswers: ["30/3", "30 / 3", "30-3", "30/3/2026", "30 / 3 / 2026", "30-3-2026", "تلاتين تلاته", "30 مارس"],
+        wrongHint: "لأ ركزي يا منونة.. يوم خطوبتنا مش بيتنسي، كان يوم كام في شهر 3؟ 😉",
+        loveMessage: "أحلى يوم في حياتي كلها.. اليوم اللي بقيتي فيه رسمياً بتاعتي وخطيبتي ونور عيني. ربنا يديمك ليا العمر كله.",
+        audio: "voice1.wav"
+      },
+      {
+        question: "طب فاكره بقا يشاطره اول يوم جيتلك فيه كان يوم كام؟",
+        acceptedAnswers: ["3/3", "3 / 3", "3-3", "3/3/2026", "3 / 3 / 2026", "3-3-2026", "تلاته تلاته", "3 مارس"],
+        wrongHint: "خلي بالك كان يوم تلات ف نفس الشهر 😉",
+        loveMessage: "أول يوم جيتلك فيه قلبي دق دقة مختلفة من ساعتها.. بداية حكاية حلوة أوي مفيش زيها.",
+        audio: "voice2.wav"
+      },
+      {
+        question: "فاكره اول خروجه لينا كانت فين؟",
+        acceptedAnswers: ["lax", "كافيه lax", "كافيه لاكس", "لاكس", "كافيه لكس", "لكس"],
+        wrongHint: "مش عصير حسن كان كافيه يشاطره ف الإبراهيميه 😉",
+        loveMessage: "أول خروجة لينا في كافيه Lax كانت من ألذ وأحلى الخروجات.. كنت مبسوط وأنا معاكي أكتر من أي وقت فات.",
+        audio: "voice3.wav"
+      },
+      {
+        question: "بحبك انتي اكتر ولا المكرونه؟ 😂",
+        acceptedAnswers: ["المكرونه", "المكرونة", "مكرونه", "مكرونة", "المكرونه طبعا", "المكرونة طبعا", "المكرونه طبعاً", "المكرونة طبعاً"],
+        wrongHint: "اكيد مش انتي 😂",
+        loveMessage: "عشان تعرفي بس إن المكرونة ليها مكانة خاصة.. بس إنتي طبعاً في حتة تانية خالص لوحدك يا أحلى حاجة في دنيتي 😂❤️",
+        audio: "voice4.wav"
+      },
+      {
+        question: "مين اكتر حد بحبه ف حياتي ونفسي يعيش معايا العمر كله؟",
+        anyAnswerValid: true,
+        acceptedAnswers: [],
+        wrongHint: "",
+        loveMessage: "مهما كتبت إيه، الإجابة الحقيقية هي إنتي يا منونة.. إنتي حبيبتي وبيتي وكل دنيتي ونفسي نكمل العمر كله سوا في حضن بعض.",
+        audio: "voice5.wav"
+      }
+    ];
+
+    const FINAL_MESSAGE = "خلصت الأسئلة يا منونة، بس حبي ليكي عمره ما بيخلص.. شكراً إنك في حياتي ومخلياها أحلى وأجمل. بحبك جداً ❤️";
+
+    let currentIndex = 0;
+    let isCurrentSolved = false;
+
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const finalScreen = document.getElementById("finalScreen");
+
+    const qCounter = document.getElementById("qCounter");
+    const qPercent = document.getElementById("qPercent");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const answerInput = document.getElementById("answerInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const revealBox = document.getElementById("revealBox");
+    const loveMessage = document.getElementById("loveMessage");
+    const questionAudio = document.getElementById("questionAudio");
+    const finalMessage = document.getElementById("finalMessage");
+    const finalAudio = document.getElementById("finalAudio");
+
+    function normalizeText(str) {
+      return (str || "")
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآا]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/ؤ/g, "و")
+        .replace(/ئ/g, "ي")
+        .replace(/[\u064B-\u065F]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function isAnswerCorrect(q, userText) {
+      if (q.anyAnswerValid) {
+        return userText.trim().length > 0;
+      }
+      const normInput = normalizeText(userText);
+      if (!normInput) return false;
+      return q.acceptedAnswers.some(ans => normalizeText(ans) === normInput);
+    }
+
+    function renderQuestion(index) {
+      const q = QUESTIONS[index];
+      const total = QUESTIONS.length;
+      isCurrentSolved = false;
+
+      qCounter.textContent = "السؤال " + (index + 1) + " من " + total;
+      const pct = Math.round(((index + 1) / total) * 100);
+      qPercent.textContent = pct + "%";
+      progressFill.style.width = pct + "%";
+
+      questionText.textContent = q.question;
+      answerInput.value = "";
+      answerInput.disabled = false;
+      checkBtn.disabled = false;
+      feedbackBox.className = "feedback";
+      feedbackBox.style.display = "none";
+      feedbackBox.textContent = "";
+      revealBox.classList.remove("show");
+      revealBox.style.display = "none";
+
+      questionAudio.pause();
+      questionAudio.removeAttribute("src");
+      questionAudio.load();
+
+      nextBtn.textContent = index === total - 1 ? "شوفي المفاجأة الأخيرة ❤️" : "السؤال اللي بعده ←";
+    }
+
+    function startQuizGame() {
+      welcomeScreen.style.display = "none";
+      finalScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      currentIndex = 0;
+      renderQuestion(0);
+    }
+
+    function handleCheckAnswer() {
+      if (isCurrentSolved) return;
+      const q = QUESTIONS[currentIndex];
+      const val = answerInput.value;
+
+      if (!val.trim()) {
+        feedbackBox.className = "feedback error";
+        feedbackBox.style.display = "block";
+        feedbackBox.textContent = "اكتبي إجابتك الأول يا منونة متسيبهاش فاضية 😉";
+        quizScreen.classList.remove("shake");
+        void quizScreen.offsetWidth;
+        quizScreen.classList.add("shake");
+        return;
+      }
+
+      if (isAnswerCorrect(q, val)) {
+        isCurrentSolved = true;
+        feedbackBox.className = "feedback";
+        feedbackBox.style.display = "none";
+        feedbackBox.textContent = "";
+
+        loveMessage.textContent = q.loveMessage;
+        questionAudio.src = q.audio;
+        questionAudio.load();
+
+        revealBox.classList.add("show");
+        revealBox.style.display = "block";
+        answerInput.disabled = true;
+        checkBtn.disabled = true;
+      } else {
+        feedbackBox.className = "feedback error";
+        feedbackBox.style.display = "block";
+        feedbackBox.textContent = q.wrongHint || "لأ ركزي شوية وجربي تاني 😉";
+        quizScreen.classList.remove("shake");
+        void quizScreen.offsetWidth;
+        quizScreen.classList.add("shake");
+      }
+    }
+
+    function handleNext() {
+      questionAudio.pause();
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion(currentIndex);
+      } else {
+        quizScreen.style.display = "none";
+        finalScreen.style.display = "block";
+        finalMessage.textContent = FINAL_MESSAGE;
+        finalAudio.src = "voice6.wav";
+        finalAudio.load();
+      }
+    }
+
+    function restartQuizGame() {
+      finalAudio.pause();
+      finalScreen.style.display = "none";
+      quizScreen.style.display = "none";
+      welcomeScreen.style.display = "block";
+    }
+
+    function createFloatingHearts() {
+      const container = document.getElementById("heartsBg");
+      if (!container) return;
+      const symbols = ["❤️", "💖", "💕", "💗", "✨"];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = (Math.random() * 100) + "%";
+        el.style.fontSize = (14 + Math.random() * 14) + "px";
+        el.style.animationDuration = (8 + Math.random() * 8) + "s";
+        el.style.animationDelay = (Math.random() * 6) + "s";
+        container.appendChild(el);
+      }
+    }
+
+    answerInput.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") handleCheckAnswer();
+    });
+
+    createFloatingHearts();
+  </script>
+</body>
+</html>
